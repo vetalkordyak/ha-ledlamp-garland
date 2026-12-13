@@ -37,7 +37,7 @@ from .const import (
 from .protocol import CUSTOM_MODES, MAX_SLOTS, parse_colors
 
 NAME_PREFIX = "LEDDMX"
-NEW = "__new__"
+NEW = "add_new"
 MODE_OPTIONS = [f"mode_{i}" for i in range(CUSTOM_MODES)]
 
 

@@ -104,7 +104,7 @@
     },
     "new_item": {
       "options": {
-        "__new__": "➕ New"
+        "add_new": "➕ New"
       }
     }
   },

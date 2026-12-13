@@ -103,7 +103,7 @@
     },
     "new_item": {
       "options": {
-        "__new__": "➕ Новий"
+        "add_new": "➕ Новий"
       }
     },
     "effect": {
