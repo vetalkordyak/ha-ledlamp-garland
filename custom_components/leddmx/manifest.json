@@ -3,7 +3,7 @@
   "name": "LED LAMP Garland",
   "bluetooth": [
     {
-      "local_name": "LEDDMX*",
+      "local_name": "LEDDMX-00*",
       "connectable": true
     }
   ],

@@ -5,7 +5,7 @@
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
 [![Validate](https://github.com/vetalkordyak/ha-ledlamp-garland/actions/workflows/validate.yml/badge.svg)](https://github.com/vetalkordyak/ha-ledlamp-garland/actions/workflows/validate.yml)
 
-Local control of Bluetooth pixel garlands and strips with a **LEDDMX** controller
+Local control of Bluetooth pixel garlands and strips with a **LEDDMX-00** controller
 (Bluetooth name `LEDDMX-00-xxxx`, phone app **LED LAMP**, `com.ledlamp`).
 Works through the host Bluetooth adapter or any **ESPHome Bluetooth proxy** (`active: true`).
 No cloud, no extra hardware.
@@ -104,7 +104,9 @@ Frames are 9 bytes, `7B … BF`, written without response to characteristic `FFE
 Tested on a `LEDDMX-00` controller (string of addressable RGB pixels) through an ESPHome proxy.
 Power, colour, brightness, effects, custom colour slots and the 8 display modes were checked on
 the real garland; the display mode names describe what they look like there.
-Other LEDDMX models (`-01`…`-06`) use partly different frames and are not supported yet.
+Only `LEDDMX-00` controllers are supported (and discovered). The LED LAMP app also knows
+`LEDDMX-01`…`-06`; their commands and effect lists partly differ, and without a device to test
+on they are not offered. If you have one, open an issue.
 
 ## Credits
 
@@ -117,7 +119,7 @@ Other LEDDMX models (`-01`…`-06`) use partly different frames and are not supp
 
 ## Українською
 
-Локальне керування Bluetooth-гірляндами та стрічками з контролером **LEDDMX**
+Локальне керування Bluetooth-гірляндами та стрічками з контролером **LEDDMX-00**
 (Bluetooth-назва `LEDDMX-00-xxxx`, застосунок **LED LAMP**). Працює через Bluetooth сервера
 або **ESPHome Bluetooth-проксі** (`active: true`). Без хмари і без додаткового заліза.
 
@@ -151,5 +153,8 @@ Other LEDDMX models (`-01`…`-06`) use partly different frames and are not supp
 
 Сервіси (`leddmx.set_custom_effect`, `leddmx.start_playlist`, `leddmx.stop_playlist`)
 і протокол описані вище англійською.
+
+Підтримується лише модель `LEDDMX-00`. Інші моделі (`-01`…`-06`) мають частково інші команди
+й списки ефектів; без пристрою для перевірки вони не пропонуються.
 
 Не пов'язано з розробниками застосунку LED LAMP чи контролера LEDDMX.
