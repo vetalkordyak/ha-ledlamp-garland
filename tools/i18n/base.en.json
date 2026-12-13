@@ -1,0 +1,261 @@
+{
+  "_auto": "AUTO · all effects in turn",
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "confirm": {
+        "description": "Add garland {name}? It is controlled over Bluetooth (host adapter or ESPHome proxy)."
+      },
+      "user": {
+        "data": {
+          "address": "Garland"
+        },
+        "description": "Pick a LEDDMX controller currently seen over Bluetooth."
+      }
+    },
+    "abort": {
+      "already_configured": "Already configured",
+      "no_devices_found": "No LEDDMX garland is visible. Power it on and make sure a Bluetooth proxy is nearby."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Garland settings",
+        "menu_options": {
+          "settings": "Connection",
+          "favorites": "Favourite effects",
+          "custom_pick": "Custom effects (own colours)",
+          "playlist_pick": "Effect playlists (rotation)",
+          "delete": "Delete a custom effect or playlist"
+        }
+      },
+      "settings": {
+        "title": "Connection",
+        "description": "The controller accepts only one connection; while Home Assistant holds it the LED LAMP app cannot connect. 0 = stay connected.",
+        "data": {
+          "idle_timeout": "Disconnect after idle, seconds"
+        }
+      },
+      "favorites": {
+        "title": "Favourite effects",
+        "description": "These go to the short \"Favourites\" list. Custom effects and AUTO are always there.",
+        "data": {
+          "favorites": "Effects"
+        }
+      },
+      "custom_pick": {
+        "title": "Custom effects",
+        "data": {
+          "name": "Effect"
+        }
+      },
+      "custom_edit": {
+        "title": "Custom effect",
+        "description": "Colours separated by commas: names (red, white, warm white, gold…), #RRGGBB or \"R G B\". Up to 25.",
+        "data": {
+          "name": "Name",
+          "colors": "Colours",
+          "mode": "Display",
+          "forward": "Move forward"
+        }
+      },
+      "playlist_pick": {
+        "title": "Effect playlists",
+        "data": {
+          "name": "Playlist"
+        }
+      },
+      "playlist_edit": {
+        "title": "Effect playlist",
+        "description": "Effects change in the order picked, in a loop. Any manual change on the garland stops the playlist.",
+        "data": {
+          "name": "Name",
+          "items": "Effects",
+          "seconds": "Seconds per effect",
+          "shuffle": "Shuffle"
+        }
+      },
+      "delete": {
+        "title": "Delete",
+        "data": {
+          "items": "Delete these"
+        }
+      }
+    },
+    "error": {
+      "invalid_colors": "Could not parse colours: {error}",
+      "name_required": "Enter a name",
+      "items_required": "Pick at least one effect"
+    }
+  },
+  "selector": {
+    "custom_mode": {
+      "options": {
+        "mode_0": "Smooth blend",
+        "mode_1": "Running blocks",
+        "mode_2": "Running blocks, bright",
+        "mode_3": "Wipe",
+        "mode_4": "Sparse sparks",
+        "mode_5": "Wipe through colours",
+        "mode_6": "Twinkle",
+        "mode_7": "Random flashes"
+      }
+    },
+    "new_item": {
+      "options": {
+        "__new__": "➕ New"
+      }
+    }
+  },
+  "entity": {
+    "light": {
+      "garland": {}
+    },
+    "select": {
+      "effect": {
+        "name": "Effect"
+      },
+      "favorite": {
+        "name": "Favourites"
+      },
+      "effect_type": {
+        "name": "Effect type"
+      },
+      "effect_direction": {
+        "name": "Direction"
+      },
+      "effect_colors": {
+        "name": "Effect colours"
+      },
+      "playlist": {
+        "name": "Effect playlist",
+        "state": {
+          "off": "Not running"
+        }
+      },
+      "custom_mode": {
+        "name": "Custom colours display",
+        "state": {
+          "mode_0": "Smooth blend",
+          "mode_1": "Running blocks",
+          "mode_2": "Running blocks, bright",
+          "mode_3": "Wipe",
+          "mode_4": "Sparse sparks",
+          "mode_5": "Wipe through colours",
+          "mode_6": "Twinkle",
+          "mode_7": "Random flashes"
+        }
+      },
+      "microphone": {
+        "name": "Sound reaction",
+        "state": {
+          "off": "Off",
+          "cycle": "All modes in turn",
+          "mode_1": "Mode 1",
+          "mode_2": "Mode 2",
+          "mode_3": "Mode 3",
+          "mode_4": "Mode 4",
+          "mode_5": "Mode 5",
+          "mode_6": "Mode 6",
+          "mode_7": "Mode 7",
+          "mode_8": "Mode 8",
+          "mode_9": "Mode 9",
+          "mode_10": "Mode 10",
+          "mode_11": "Mode 11",
+          "mode_12": "Mode 12",
+          "mode_13": "Mode 13",
+          "mode_14": "Mode 14",
+          "mode_15": "Mode 15",
+          "mode_16": "Mode 16",
+          "mode_17": "Mode 17",
+          "mode_18": "Mode 18",
+          "mode_19": "Mode 19",
+          "mode_20": "Mode 20"
+        }
+      }
+    },
+    "number": {
+      "speed": {
+        "name": "Speed"
+      }
+    },
+    "button": {
+      "auto": {
+        "name": "AUTO: all effects in turn"
+      },
+      "next_effect": {
+        "name": "Next playlist effect"
+      }
+    }
+  },
+  "services": {
+    "set_custom_effect": {
+      "name": "Custom effect",
+      "description": "Show your own colours (up to 25) in one of 8 ways.",
+      "fields": {
+        "colors": {
+          "name": "Colours",
+          "description": "Colours separated by commas: names (red, white, warm white, gold…), #RRGGBB or \"R G B\". Up to 25."
+        },
+        "mode": {
+          "name": "Display",
+          "description": "How the colours are shown."
+        },
+        "forward": {
+          "name": "Move forward",
+          "description": "Direction of movement."
+        }
+      }
+    },
+    "start_playlist": {
+      "name": "Start effect playlist",
+      "description": "Rotate effects in a loop: a saved playlist by name or a list of effects.",
+      "fields": {
+        "playlist": {
+          "name": "Playlist",
+          "description": "Name of a saved playlist."
+        },
+        "effects": {
+          "name": "Effects",
+          "description": "Instead of a playlist: numbers (41), effect or custom effect names; {effect, seconds} allowed."
+        },
+        "seconds": {
+          "name": "Seconds per effect",
+          "description": "How long each effect is shown."
+        },
+        "shuffle": {
+          "name": "Shuffle",
+          "description": "Shuffle the order on each round."
+        }
+      }
+    },
+    "stop_playlist": {
+      "name": "Stop effect playlist",
+      "description": "Stop rotating; the current effect stays."
+    }
+  },
+  "exceptions": {
+    "not_reachable": {
+      "message": "Garland {name} is not seen by any Bluetooth adapter or proxy."
+    },
+    "send_failed": {
+      "message": "Could not send the command to {name}: {error}"
+    },
+    "unknown_effect": {
+      "message": "Unknown effect: {effect}"
+    },
+    "unknown_playlist": {
+      "message": "No playlist \"{name}\""
+    },
+    "empty_playlist": {
+      "message": "Playlist \"{name}\" is empty"
+    },
+    "playlist_not_running": {
+      "message": "No playlist is running"
+    },
+    "invalid_colors": {
+      "message": "Could not parse colours: {error}"
+    }
+  }
+}

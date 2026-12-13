@@ -1,0 +1,52 @@
+set_custom_effect:
+  target:
+    entity:
+      integration: leddmx
+      domain: light
+  fields:
+    colors:
+      required: true
+      example: "red, white, #ff8800"
+      selector:
+        text:
+    mode:
+      default: mode_0
+      selector:
+        select:
+          translation_key: custom_mode
+          options: [mode_0, mode_1, mode_2, mode_3, mode_4, mode_5, mode_6, mode_7]
+    forward:
+      default: true
+      selector:
+        boolean:
+
+start_playlist:
+  target:
+    entity:
+      integration: leddmx
+      domain: light
+  fields:
+    playlist:
+      example: "New Year"
+      selector:
+        text:
+    effects:
+      example: "[41, 63, \"★ Winter\"]"
+      selector:
+        object:
+    seconds:
+      example: 60
+      selector:
+        number:
+          min: 5
+          max: 3600
+          unit_of_measurement: s
+    shuffle:
+      selector:
+        boolean:
+
+stop_playlist:
+  target:
+    entity:
+      integration: leddmx
+      domain: light

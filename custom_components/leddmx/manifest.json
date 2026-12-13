@@ -1,0 +1,23 @@
+{
+  "domain": "leddmx",
+  "name": "LED LAMP Garland",
+  "bluetooth": [
+    {
+      "local_name": "LEDDMX*",
+      "connectable": true
+    }
+  ],
+  "codeowners": [
+    "@vetalkordyak"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth_adapters"
+  ],
+  "documentation": "https://github.com/vetalkordyak/ha-ledlamp-garland",
+  "integration_type": "device",
+  "iot_class": "assumed_state",
+  "issue_tracker": "https://github.com/vetalkordyak/ha-ledlamp-garland/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
