@@ -218,7 +218,7 @@
         },
         "effects": {
           "name": "Effects",
-          "description": "Instead of a playlist: numbers (41), effect or custom effect names; {effect, seconds} allowed."
+          "description": "Instead of a playlist: numbers (41), effect or custom effect names; items with effect and seconds allowed."
         },
         "seconds": {
           "name": "Seconds per effect",
